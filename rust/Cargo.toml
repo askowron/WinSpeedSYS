@@ -1,0 +1,49 @@
+[package]
+name = "winspeedsys"
+version = "2.0.0"
+edition = "2024"
+description = "System speed test in the spirit of the DOS tool SpeedSys"
+publish = false
+
+[features]
+# Development only: test an ordinary file (env WINSPEED_FAKE_DISK) instead of a
+# physical drive, so the disk code runs without administrator rights.
+fake-disk = []
+
+[lib]
+name = "winspeedsys"
+
+[[bin]]
+name = "WinSpeedSYS"
+path = "src/main.rs"
+test = false # all code lives in the library
+
+[dependencies.windows-sys]
+version = "0.101"
+features = [
+    "Win32_Foundation",
+    "Win32_Globalization",
+    "Win32_Graphics_Dwm",
+    "Win32_Graphics_Gdi",
+    "Win32_Security",
+    "Win32_Storage_FileSystem",
+    "Win32_System_IO",
+    "Win32_System_Ioctl",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Registry",
+    "Win32_System_SystemInformation",
+    "Win32_System_WindowsProgramming",
+    "Win32_UI_Controls",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_WindowsAndMessaging",
+]
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+
+[dev-dependencies.windows-sys]
+version = "0.101"
+features = ["Win32_System_StationsAndDesktops", "Win32_System_Threading"]

@@ -1,0 +1,7 @@
+# Build output: see rust/.gitignore
+
+# Saved reports
+WinSpeedSYS_Report_*
+
+# Personal Claude Code settings
+.claude/settings.local.json
