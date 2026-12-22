@@ -54,7 +54,7 @@ Write-Host "Releasing $tag"
 
 $committed = $false
 try {
-    Set-Version $toml '(?m)^(version = ")[\d.]+(")' $version
+    Set-Version $toml '(?m)^(version = ")\d+\.\d+\.\d+(")' $version
     Set-Version $lock '(name = "winspeedsys"\r?\nversion = ")[\d.]+(")' $version
 
     Push-Location rust
