@@ -3,6 +3,9 @@ name = "winspeedsys"
 version = "2.0.0"
 edition = "2024"
 description = "System speed test in the spirit of the DOS tool SpeedSys"
+license = "MIT"
+repository = "https://github.com/askowron/WinSpeedSYS"
+homepage = "https://askowron.github.io/WinSpeedSYS/"
 publish = false
 
 [features]

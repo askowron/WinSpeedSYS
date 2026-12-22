@@ -20,11 +20,28 @@ fn with_window(test: impl FnOnce(&App) + Send) {
                 let desktop = CreateDesktopW(name.as_ptr(), null(), null(), 0, GENERIC_ALL, null());
                 assert!(!desktop.is_null() && SetThreadDesktop(desktop) != 0, "no private desktop");
             }
-            let app = App::new(sysinfo::collect(), Some(Lang::En));
+            let mut info = sysinfo::collect();
+            if std::env::var_os("WINSPEED_SHOTS").is_some() {
+                anonymize(&mut info);
+            }
+            let app = App::new(info, Some(Lang::En));
             assert!(app.create(SW_SHOWNORMAL));
             test(&app);
         });
     });
+}
+
+/// Saved pictures get published, so they must not name the user, the computer
+/// or the volumes. Drive 0 is an ordinary file with `--features fake-disk`.
+fn anonymize(info: &mut SysInfo) {
+    info.machine = r"RETRO-PC \ user".into();
+    for v in &mut info.volumes {
+        let letter = v.name.chars().next().unwrap_or('?');
+        v.name = format!("{letter}: {}", if letter == 'C' { "System" } else { "Data" });
+    }
+    if cfg!(feature = "fake-disk") {
+        info.disks.iter_mut().filter(|d| d.index == 0).for_each(|d| d.model = "Test file".into());
+    }
 }
 
 impl App {
@@ -293,7 +310,7 @@ fn complete_runs() {
                     }
                     if let Ok(folder) = std::env::var("WINSPEED_SHOTS") {
                         let results = app.worker.borrow().shared().clone();
-                        let page = report_html::build(app.texts(), &app.info, &results, "Test disk", "now");
+                        let page = report_html::build(app.texts(), &app.info, &results, "Test disk", "2026-12-22 23:49");
                         std::fs::write(format!("{folder}/report_{}.html", lang.code()), page).unwrap();
                         let text = report::build(app.texts(), &app.info, &results, "Test disk");
                         std::fs::write(format!("{folder}/report_{}.txt", lang.code()), text).unwrap();

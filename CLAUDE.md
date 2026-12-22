@@ -46,6 +46,12 @@ cargo test --release calibrate -- --ignored --nocapture   # numbers behind the r
 
 **Adding a metric** touches the module's result, its panel in `app/paint.rs` or `app/ext_paint.rs`, `i18n.rs`, and both reports (saved next to the exe).
 
+## Docs and release
+
+- `README.md`, `readme/` and the pages in `docs/` (GitHub Pages) are generated: edit the texts in `tools/build_docs.py` and run `python tools/build_docs.py`. All seven languages are required.
+- New pictures: run `complete_runs` with `fake-disk` and `WINSPEED_SHOTS` (tests then hide user, computer and volume names), save each `report_<lang>.html` as a 1200x900 `report_<lang>.png` with headless Chrome, then run the script with `--shots <folder>`.
+- `powershell -ExecutionPolicy Bypass -File release.ps1` publishes a release: it bumps the version (`-Bump minor|major`), runs fmt, clippy and tests, builds, commits, tags, pushes and uploads the files. `-DryRun` stops before the commit. `-Notes <file>` sets the release text.
+
 ## Constraints
 
 - Disk code must stay strictly read-only: `drive::open` opens without write access. It is unbuffered, so read offsets, sizes and buffers must be sector-aligned (`drive::ALIGN`, `AlignedBuf`).
