@@ -260,6 +260,7 @@ def text(s):
 def page(lang):
     t = {k: [text(x) for x in v] if isinstance(v, list) else text(v) for k, v in T[lang].items()}
     base = "" if lang == "en" else "../"
+    headline = re.sub(r"386DX-40s?", r"<span>\g<0></span>", t["headline"])  # no line break inside
     path = lambda l: base + ("" if l == "en" else f"{l}/") or "./"
     langs = "".join(f'<a href="{path(l)}" lang="{l}" hreflang="{l}"{" aria-current=page" if l == lang else ""}>{n}</a>' for l, n in LANGS.items())
     alternates = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{"" if l == "en" else l + "/"}">\n' for l in LANGS)
@@ -292,7 +293,7 @@ def page(lang):
 </header>
 <main>
 <section class="hero">
-<h1>{t['headline']}</h1>
+<h1>{headline}</h1>
 <div>
 <p>{t['lead']}</p>
 <p class="actions"><a class="button" href="{DOWNLOAD}">{t['download']}</a> <a href="{REPO}">{t['source']}</a></p>

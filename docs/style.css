@@ -22,6 +22,7 @@ nav a[aria-current] { color: var(--yellow); border-bottom: 1px solid }
 .hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px 56px; align-items: end; padding: 64px 0 48px }
 h1 { margin: 0; font-size: clamp(44px, 7.2vw, 92px); font-weight: 500; line-height: .9; text-wrap: balance;
   background: linear-gradient(var(--white) 15%, var(--yellow) 55%, var(--orange)); background-clip: text; -webkit-background-clip: text; color: transparent }
+h1 span { white-space: nowrap }
 .hero p { margin: 0 0 20px }
 .hero p:last-child { margin: 0 }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px }
